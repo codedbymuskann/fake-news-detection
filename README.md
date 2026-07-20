@@ -42,7 +42,39 @@ fake-news-detector/
 └── README.md
 ```
 
+## Model & Approach
+- **Features:** TF-IDF vectorization (max_features=5000, ngram_range=(1,2))
+- **Classifier:** Logistic Regression
+- **Preprocessing:** lowercasing, URL removal, punctuation/number removal, stopword removal
+
+## Results
+Achieved on an 80/20 train-test split:
+
+| Metric | Score |
+|---|---|
+| Accuracy | 99.22% |
+| Precision | 98.89% |
+| Recall | 99.49% |
+| F1-score | 99.19% |
+
+Confusion Matrix:
+```
+[[4648   48]
+ [  22 4262]]
+```
+
+## Demo Screenshots
+<img width="883" height="754" alt="Screenshot 2026-07-19 010538" src="https://github.com/user-attachments/assets/4a83c8fa-b9e1-4d93-87be-ef2484071ddf" />
+<img width="960" height="760" alt="Screenshot 2026-07-19 011034" src="https://github.com/user-attachments/assets/07662776-149e-469f-89be-52ffce13ea0b" />
+## Limitations
+- The dataset's "Real" articles are almost entirely Reuters wire stories, which follow a
+  distinctive format (e.g. `WASHINGTON (Reuters) - ...`). The model partly relies on this
+  structural pattern rather than content alone, so plain sentences without that format
+  (even if factually true) can be misclassified as Fake.
+- The dataset is dominated by 2016–2017 US political news, so the model performs best on
+  political content and may be less reliable on out-of-domain topics (e.g. science, sports).
+- Very short inputs (a few words) give the model little signal, leading to lower-confidence,
+  less reliable predictions compared to full headlines or article text.
+
 ## Notes
-- Model: TF-IDF + Logistic Regression (fast to train, no GPU needed).
-- Typically achieves 90%+ accuracy on this dataset.
-- See `PROJECT_REQUIREMENTS.md` for full requirements doc / AI prompt.
+- See `PROJECT_REQUIREMENTS.md` for the full requirements doc / AI prompt used to build this.
